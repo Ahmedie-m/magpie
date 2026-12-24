@@ -2,6 +2,7 @@
 // Wraps window.fetch with MSW request handlers (no Service Worker: works on any base path and in previews).
 // Never in production builds.
 import { getResponse, http, HttpResponse } from 'msw';
+import { windowEndingNow } from '../core/time';
 import { fixtureKey, rebaseTimes } from './fixtureKey';
 
 interface FixtureIndex {
@@ -14,10 +15,12 @@ export function startDemoBackend(): void {
   const realFetch = window.fetch.bind(window);
   const base = `${import.meta.env.BASE_URL}fixtures/ds-query/`;
   let index: Promise<FixtureIndex> | undefined;
+  // One end time for the whole visit, so a trace has the same start time in a list and on its own page.
+  const endMs = windowEndingNow('1h').toMs;
 
   const handlers = [
     http.post('*/api/ds/query', async ({ request }) => {
-      const body = (await request.json()) as { to: string; queries: { refId: string }[] };
+      const body = (await request.json()) as { queries: { refId: string }[] };
       index ??= realFetch(`${base}index.json`).then((r) => r.json() as Promise<FixtureIndex>);
       const { recordedToMs, keys } = await index;
       const key = fixtureKey(body.queries);
@@ -29,7 +32,7 @@ export function startDemoBackend(): void {
       }
       const file = await realFetch(`${base}${key}.json`);
       const recorded = (await file.json()) as { results: Record<string, { frames?: unknown[] }> };
-      return HttpResponse.json(rebaseTimes(recorded, Number(body.to) - recordedToMs));
+      return HttpResponse.json(rebaseTimes(recorded, endMs - recordedToMs));
     }),
   ];
 
