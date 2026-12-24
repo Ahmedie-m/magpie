@@ -75,12 +75,8 @@ async function reachable(url, accept = () => true) {
 }
 
 const loadgen = join(root, 'scripts', 'loadgen');
-// npm's own CLI run with this Node: Windows cannot spawn the npm shim without a shell.
-const npm = join(dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
-if (!existsSync(join(loadgen, 'node_modules')))
-  run(process.execPath, [npm, 'ci', '--no-audit', '--no-fund'], {
-    cwd: loadgen,
-  });
+// Through a shell, because Windows cannot spawn the npm shim without one.
+if (!existsSync(join(loadgen, 'node_modules'))) run('npm ci --no-audit --no-fund', [], { cwd: loadgen, shell: true });
 
 const results = [];
 stack(minors[0], ['up', '-d', '--wait']);
