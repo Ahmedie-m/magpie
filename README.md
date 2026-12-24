@@ -23,7 +23,7 @@ browser ──> reverse proxy ──> /u/*      Magpie (static files)
 
 ## Demo
 
-`npm run dev` starts a demo that needs no Grafana: the real Grafana client answers from responses recorded from
+**[Open the live demo](https://ahmedie-m.github.io/magpie/)**, or run it yourself with `npm run dev`. Neither needs a Grafana: the real Grafana client answers from responses recorded from
 Grafana, for made-up services. It defaults to the dark theme (Ctrl+Alt+D cycles dark, light and system).
 
 ## Quick start (development)

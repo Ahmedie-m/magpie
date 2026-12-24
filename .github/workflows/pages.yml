@@ -1,5 +1,5 @@
-# Demo site on GitHub Pages. Needs the repo public, or GitHub Pro for
-# private repos; until then the deploy job fails and the build job is the check that matters.
+# Demo site on GitHub Pages: https://ahmedie-m.github.io/magpie/
+# Needs Settings > Pages > Source set to "GitHub Actions"; with a branch as the source, GitHub shows the README instead.
 name: Demo site
 
 on:
