@@ -92,7 +92,7 @@ function Shell({ config }: { config: AppConfig }) {
             />
             <Route path="/apm/traces/:traceId" element={<TracePage client={client} config={config} />} />
             <Route path="/search" element={<SearchPage />} />
-            <Route path="*" element={<Placeholder title="Coming soon" detail="This area is not built yet." />} />
+            <Route path="*" element={<Placeholder title="Page not found" detail="Nothing lives at this address." />} />
           </Routes>
         </Suspense>
       </AppShell.Main>
