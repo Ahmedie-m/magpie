@@ -1,5 +1,5 @@
 // Service page v1: health, summary, out-of-the-box graphs, resources.
-import { Badge, Group, Loader, SimpleGrid, Table, Text } from '@mantine/core';
+import { Badge, Box, Group, Loader, SimpleGrid, Table, Text } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -288,7 +288,7 @@ export function ServicePage({
               </Group>
             )}
 
-            <div className="panel">
+            <Box className="panel" mb="md">
               <div className="panel-title">Resources</div>
               <Table highlightOnHover>
                 <Table.Thead>
@@ -310,7 +310,7 @@ export function ServicePage({
                   ))}
                 </Table.Tbody>
               </Table>
-            </div>
+            </Box>
           </>
         )}
 
@@ -345,7 +345,9 @@ export function ServicePage({
                     <Table.Td className="mono">{new Date(t.startMs).toLocaleTimeString()}</Table.Td>
                     <Table.Td>{t.rootService}</Table.Td>
                     <Table.Td className="mono">
-                      <Link to={`/apm/traces/${t.traceId}?at=${t.startMs}`}>{t.rootName}</Link>
+                      <Link className="link" to={`/apm/traces/${t.traceId}?at=${t.startMs}`}>
+                        {t.rootName}
+                      </Link>
                     </Table.Td>
                     <Table.Td className="num mono">{fmtMs(t.durationMs)}</Table.Td>
                   </Table.Tr>

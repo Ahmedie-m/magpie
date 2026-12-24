@@ -211,6 +211,8 @@ export function CatalogPage({
   };
 
   const header = { current: sortKey, direction, onSort };
+  // The version column shows only when the metrics carry a version for at least one service.
+  const versioned = rows.filter((r) => r.version !== undefined);
   const attention = healthCounts.CRITICAL + healthCounts.WARNING;
 
   return (
@@ -282,7 +284,7 @@ export function CatalogPage({
             ]}
           />
           <TextInput
-            w={320}
+            w={{ base: '100%', sm: 320 }}
             leftSection={<IconSearch size={14} />}
             placeholder="Filter by service or team"
             value={filter}
@@ -359,7 +361,7 @@ export function CatalogPage({
               </Text>
             )}
             {catalog.isSuccess && (
-              <Table highlightOnHover stickyHeader miw={880} className="dense-table">
+              <Table highlightOnHover stickyHeader miw={720} className="dense-table">
                 <Table.Thead>
                   <Table.Tr>
                     <PlainHeader label="" />
@@ -375,7 +377,7 @@ export function CatalogPage({
                       </>
                     ) : (
                       <>
-                        <PlainHeader label="Version" />
+                        {versioned.length > 0 && <PlainHeader label="Version" />}
                         <SortHeader label="Requests" sortKey={SortKey.REQUESTS} align="right" {...header} />
                         <PlainHeader label="Traffic" />
                         <SortHeader label="Error rate" sortKey={SortKey.ERRORS} align="right" {...header} />
@@ -469,13 +471,15 @@ export function CatalogPage({
                         </>
                       ) : (
                         <>
-                          <Table.Td>
-                            {row.version !== undefined && (
-                              <Badge variant="outline" color="gray" tt="none" className="mono">
-                                {row.version}
-                              </Badge>
-                            )}
-                          </Table.Td>
+                          {versioned.length > 0 && (
+                            <Table.Td>
+                              {row.version !== undefined && (
+                                <Badge variant="outline" color="gray" tt="none" className="mono">
+                                  {row.version}
+                                </Badge>
+                              )}
+                            </Table.Td>
+                          )}
                           <Table.Td className="num mono">{fmtRate(row.requestsPerSecond)}</Table.Td>
                           <Table.Td>
                             <Sparkline data={row.requestsTrend} />

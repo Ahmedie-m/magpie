@@ -21,9 +21,9 @@ export function StatTile({
       <Text size="xs" c="dimmed" tt="uppercase" fw={600}>
         {label}
       </Text>
-      <Group justify="space-between" align="flex-end" wrap="nowrap" gap="xs">
+      <Group justify="space-between" align="flex-end" gap="xs">
         <div>
-          <Text fz={22} fw={600} className="mono" c={color} lh={1.2}>
+          <Text fz={22} fw={600} className="mono nowrap" c={color} lh={1.2}>
             {value}
           </Text>
           {detail !== undefined && (

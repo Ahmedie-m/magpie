@@ -39,6 +39,10 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
@@ -422,6 +426,11 @@ a.link:hover {
 .attr-table td {
   overflow-wrap: anywhere;
   vertical-align: top;
+}
+
+/* Room for the longest common attribute names, such as http.response.status_code. */
+.attr-table td:first-child {
+  width: 60%;
 }
 
 .waterfall-track {
