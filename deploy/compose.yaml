@@ -1,8 +1,8 @@
-# Local LGTM stack plus Magpie behind one origin.
-# Not tested yet.
+# Local LGTM stack plus Magpie behind one origin. Build the app first (npm run build in app/).
+# CI starts it on every push. The image version is checked against grafana-versions.json.
 services:
   lgtm:
-    image: grafana/otel-lgtm:latest
+    image: grafana/otel-lgtm:0.44.0
     ports:
       - "4317:4317"
       - "4318:4318"

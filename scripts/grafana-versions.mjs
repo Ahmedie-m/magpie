@@ -29,6 +29,12 @@ export function problems(definition, today) {
   return found;
 }
 
+/** The local stack is started by hand, without variables, so its image version is a copy that must match. */
+export function composeProblems(definition, compose) {
+  const image = `grafana/otel-lgtm:${definition.otelLgtm}`;
+  return compose.includes(`image: ${image}\n`) ? [] : [`deploy/compose.yaml must use ${image}`];
+}
+
 function table(definition) {
   const rows = definition.supported.map(
     (s) =>
@@ -51,7 +57,8 @@ function table(definition) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const found = problems(def, today);
+const compose = readFileSync(join(root, 'deploy', 'compose.yaml'), 'utf8');
+const found = [...problems(def, today), ...composeProblems(def, compose)];
 if (found.length > 0) {
   console.error(`deploy/grafana-versions.json:\n  ${found.join('\n  ')}`);
   process.exit(1);
