@@ -1,0 +1,11 @@
+{
+  "backendMode": "DEMO",
+  "grafanaBaseUrl": "",
+  "environment": "demo",
+  "dataSources": {
+    "metrics": "demo-metrics",
+    "logs": "demo-logs",
+    "traces": "demo-traces",
+    "profiles": "demo-profiles"
+  }
+}

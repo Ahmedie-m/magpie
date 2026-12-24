@@ -1,0 +1,49 @@
+{
+  "entities": [
+    {
+      "service": "api-gateway",
+      "team": "platform",
+      "type": "WEB",
+      "tier": "TIER_1",
+      "description": "Public edge API",
+      "repository": "https://github.com/example/api-gateway",
+      "onCall": "platform-primary"
+    },
+    {
+      "service": "auth",
+      "team": "identity",
+      "type": "RPC",
+      "tier": "TIER_1",
+      "description": "Token issuing and JWKS",
+      "onCall": "identity-primary"
+    },
+    {
+      "service": "catalog",
+      "team": "storefront",
+      "type": "WEB",
+      "tier": "TIER_2",
+      "description": "Product catalog reads"
+    },
+    {
+      "service": "checkout",
+      "team": "payments",
+      "type": "WEB",
+      "tier": "TIER_1",
+      "description": "Cart to order",
+      "runbook": "https://example.com/runbooks/checkout",
+      "onCall": "payments-primary"
+    },
+    {
+      "service": "payments",
+      "team": "payments",
+      "type": "RPC",
+      "tier": "TIER_1",
+      "description": "Card authorization and refunds",
+      "runbook": "https://example.com/runbooks/payments",
+      "onCall": "payments-primary"
+    },
+    { "service": "inventory", "team": "fulfilment", "type": "RPC", "tier": "TIER_2" },
+    { "service": "notifications", "team": "messaging", "type": "WORKER", "tier": "TIER_3" },
+    { "service": "search", "team": "storefront", "type": "WEB", "tier": "TIER_2" }
+  ]
+}

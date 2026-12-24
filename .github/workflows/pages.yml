@@ -1,0 +1,57 @@
+# Demo site on GitHub Pages. Needs the repo public, or GitHub Pro for
+# private repos; until then the deploy job fails and the build job is the check that matters.
+name: Demo site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, detects SHA-256 repos
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      # app/demo/fixtures is git-ignored: fetch the recorded ones (recorded-fixtures branch) before checking them.
+      - name: Fetch demo fixtures
+        run: node ../scripts/fixtures.mjs
+      - name: Public demo must use fixtures recorded from Grafana
+        run: node ../scripts/check-fixtures.mjs
+      - run: npm run build:demo
+        env:
+          BASE_PATH: /${{ github.event.repository.name }}/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

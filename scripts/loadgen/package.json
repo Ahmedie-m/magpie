@@ -1,0 +1,20 @@
+{
+  "name": "magpie-loadgen",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Realistic OpenTelemetry traffic for end-to-end tests against a real LGTM stack.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "start": "node index.mjs"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/core": "3.2.0",
+    "@opentelemetry/exporter-logs-otlp-http": "0.303.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.303.0",
+    "@opentelemetry/resources": "3.2.0",
+    "@opentelemetry/sdk-logs": "3.2.0",
+    "@opentelemetry/sdk-trace": "3.2.0"
+  }
+}

@@ -1,0 +1,5 @@
+# Text files keep LF on every OS, so Prettier, hashes and scripts agree on Windows too.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.woff2 binary

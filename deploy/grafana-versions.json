@@ -1,0 +1,14 @@
+{
+  "$comment": "The only definition of supported Grafana versions. Support end dates from https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/. Run node scripts/grafana-versions.mjs after editing.",
+  "policy": "https://grafana.com/docs/grafana/latest/upgrade-guide/when-to-upgrade/",
+  "recordWith": "13.4",
+  "otelLgtm": "0.44.0",
+  "supported": [
+    { "minor": "12.4", "supportEndsOn": "2027-05-24" },
+    { "minor": "13.0", "supportEndsOn": "2027-01-09" },
+    { "minor": "13.1", "supportEndsOn": "2027-03-20" },
+    { "minor": "13.2", "supportEndsOn": "2027-05-18" },
+    { "minor": "13.3", "supportEndsOn": "2027-07-20" },
+    { "minor": "13.4", "supportEndsOn": null }
+  ]
+}

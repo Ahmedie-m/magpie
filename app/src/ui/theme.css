@@ -1,0 +1,443 @@
+/* Global layout styles on top of Mantine. Fonts are self-hosted Noto Sans and Roboto Mono (no third-party hosts). */
+:root {
+  --facets-width: 210px;
+  --nav-bg: #111318;
+  --nav-hover: #222731;
+  --nav-text: #b8c0cc;
+  --nav-text-strong: #f5f7fa;
+  --nav-muted: #7f8896;
+  --page-bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-alt: #fafbfc;
+  --border: #e3e6ea;
+  --ok: #1aa260;
+  --warning: #e8a20c;
+  --critical: #e5484d;
+  --no-data: #a3abb7;
+}
+
+[data-mantine-color-scheme='dark'] {
+  --page-bg: #0e1014;
+  --surface: #171a20;
+  --surface-alt: #1c2027;
+  --border: #272c35;
+  --nav-bg: #0a0c0f;
+  --nav-hover: #1b1f27;
+}
+
+body {
+  margin: 0;
+  background: var(--page-bg);
+}
+
+.mantine-AppShell-main {
+  background: var(--page-bg);
+}
+
+.mono {
+  font-family: var(--mantine-font-family-monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.nav {
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  border-right: 0;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 12px;
+  margin: 1px 6px;
+  border-radius: 4px;
+  color: var(--nav-text);
+  text-decoration: none;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.nav-item:hover {
+  background: var(--nav-hover);
+  color: var(--nav-text-strong);
+}
+
+.nav-item[data-active='ACTIVE'] {
+  background: var(--nav-hover);
+  color: var(--nav-text-strong);
+  box-shadow: inset 3px 0 0 var(--mantine-color-accent-5);
+}
+
+/* Not built yet: visible, but not a link and no hover state. */
+.nav-soon,
+.nav-soon:hover {
+  background: none;
+  color: var(--nav-muted);
+  cursor: default;
+}
+
+.nav-grow {
+  flex: 1;
+}
+
+.soon-tag {
+  font-size: 10px;
+}
+
+.flyout-soon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px;
+  color: var(--mantine-color-dimmed);
+  font-size: 13px;
+}
+
+.nav-section {
+  padding: 10px 18px 4px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--nav-muted);
+  text-transform: uppercase;
+}
+
+.flyout-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--mantine-color-gray-6);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.flyout-link {
+  display: block;
+  padding: 4px 6px;
+  border-radius: 3px;
+  color: var(--mantine-color-text);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.flyout-link:hover {
+  background: var(--mantine-color-default-hover);
+}
+
+.page-head {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.page-body {
+  padding: 16px 20px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+}
+
+/* Panel padding variants (sizes live here, not in components). */
+.panel-body {
+  padding: var(--mantine-spacing-md);
+}
+
+.panel-padded {
+  padding: var(--mantine-spacing-lg);
+}
+
+.panel-compact {
+  padding: var(--mantine-spacing-sm) var(--mantine-spacing-md);
+}
+
+.panel-title {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.facet-group + .facet-group {
+  border-top: 1px solid var(--border);
+}
+
+.row-link {
+  cursor: pointer;
+}
+
+.health-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: var(--no-data);
+}
+
+.health-OK {
+  background: var(--ok);
+}
+
+.health-WARNING {
+  background: var(--warning);
+}
+
+.health-CRITICAL {
+  background: var(--critical);
+}
+
+.kbd-hint {
+  font-size: 10px;
+  color: var(--nav-muted);
+  border: 1px solid #333a46;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.mantine-Table-thead {
+  background: var(--surface-alt);
+}
+
+.mantine-Table-tr {
+  border-color: var(--border);
+}
+
+.stat-tile {
+  padding: 10px 14px;
+}
+
+/* People who ask their system for less motion get none (WCAG 2.3.3, prefers-reduced-motion). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Sidebar: collapses to an icon rail, animated. */
+.mantine-AppShell-navbar,
+.mantine-AppShell-main {
+  transition:
+    width 180ms ease,
+    padding-inline-start 180ms ease,
+    transform 180ms ease;
+}
+
+.nav-root {
+  overflow: hidden;
+}
+
+.nav-label {
+  white-space: nowrap;
+  transition: opacity 120ms ease;
+}
+
+.nav-icon {
+  flex-shrink: 0;
+}
+
+.nav-root[data-mode='RAIL'] .nav-label {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.nav-root[data-mode='RAIL'] .nav-section {
+  height: 8px;
+  padding: 0;
+}
+
+.mobile-header {
+  background: var(--nav-bg);
+  border-bottom: 0;
+}
+
+.facets {
+  width: var(--facets-width);
+  flex-shrink: 0;
+}
+
+@media (max-width: 48em) {
+  .facets {
+    display: none;
+  }
+
+  .page-head,
+  .page-body {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .page-head .mantine-Group-root {
+    flex-wrap: wrap;
+  }
+
+  /* Mobile drawer always shows labels. */
+  .nav-root[data-mode='RAIL'] .nav-label {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.dense-table td,
+.dense-table th {
+  white-space: nowrap;
+}
+
+.dense-table .mantine-Badge-root {
+  max-width: none;
+  overflow: visible;
+}
+
+/* Section headings inside a page (service page sections). */
+.section-title {
+  font-size: var(--mantine-font-size-sm);
+  font-weight: 600;
+  margin: 4px 0 8px;
+}
+
+a.link {
+  color: var(--mantine-color-accent-4);
+  text-decoration: none;
+}
+a.link:hover {
+  text-decoration: underline;
+}
+
+/* Categorical colours for services in a trace (dataviz reference palette, validated on --surface in both modes:
+   worst adjacent CVD delta E 11.8 light, 10.1 dark). Slots follow core/traceLayout serviceSlots; 9 is "other". */
+:root {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --series-8: #ec4647;
+  --series-9: #a3abb7;
+  --flame-row: 22px;
+}
+
+[data-mantine-color-scheme='dark'] {
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --series-8: #eb6263;
+  --series-9: #646c7a;
+}
+
+/* Trace view: spans on a shared time axis (flame graph and waterfall). */
+.trace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .trace-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.trace-canvas {
+  position: relative;
+  overflow: hidden;
+}
+
+.trace-bar {
+  position: absolute;
+  height: calc(var(--flame-row) - 2px);
+  min-width: 2px;
+  border-radius: 2px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: calc(var(--flame-row) - 2px);
+  color: var(--nav-bg);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  box-sizing: border-box;
+  border: 0;
+  text-align: left;
+}
+
+.trace-bar[data-selected='SELECTED'] {
+  outline: 2px solid var(--mantine-color-text);
+  outline-offset: 1px;
+}
+
+.trace-bar[data-status='ERROR'] {
+  box-shadow: inset 3px 0 0 var(--critical);
+}
+
+.waterfall-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 30%) 64px minmax(0, 1fr);
+  align-items: center;
+  height: var(--flame-row);
+  cursor: pointer;
+}
+
+.waterfall-row:hover,
+.waterfall-row[data-selected='SELECTED'] {
+  background: var(--surface-alt);
+}
+
+.waterfall-name {
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.waterfall-duration {
+  text-align: right;
+  padding-right: 8px;
+}
+
+/* Attribute keys and values wrap anywhere, so long keys never run into their values. */
+.attr-table td {
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+
+.waterfall-track {
+  position: relative;
+  height: 100%;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.row-link[data-selected='SELECTED'] {
+  background: var(--surface-alt);
+}

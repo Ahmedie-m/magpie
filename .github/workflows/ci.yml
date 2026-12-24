@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, detects SHA-256 repos
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run arch
+      - run: npm run coverage
+      - run: npm run build
+      - run: npm run check:bundle
+      - run: node ../scripts/check.mjs
+      - run: node ../scripts/grafana-versions.mjs --check
+      - run: npm audit --audit-level=high
+      - run: npm sbom --sbom-format cyclonedx > sbom.cdx.json
+      # The SBOM is generated and checked above; storing it must not fail CI when GitHub refuses artifact storage
+      # (account billing or quota), which has nothing to do with the code.
+      - uses: actions/upload-artifact@v4
+        continue-on-error: true
+        with:
+          name: sbom
+          path: app/sbom.cdx.json

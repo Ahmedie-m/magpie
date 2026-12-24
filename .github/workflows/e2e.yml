@@ -1,0 +1,79 @@
+# Runs on GitHub-hosted Linux: it needs Docker Linux containers.
+# End-to-end against real Grafana, once per supported Grafana minor. The matrix comes
+# from deploy/grafana-versions.json. Each run is scripts/record-local.mjs, the same script developers run: the
+# deploy/e2e stack (data backends from the pinned grafana/otel-lgtm, grafana/grafana:<minor> beside it), realistic
+# traffic, then the loader tour, which fails if a loader fails or finds no services. The recording minor's run
+# pushes its responses to the `recorded-fixtures` branch for the demo.
+name: E2E against Grafana
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: e2e
+  cancel-in-progress: true
+
+jobs:
+  versions:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.read.outputs.matrix }}
+      record: ${{ steps.read.outputs.record }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, detects SHA-256 repos
+      - id: read
+        run: |
+          echo "matrix=$(node scripts/grafana-versions.mjs --matrix)" >> "$GITHUB_OUTPUT"
+          echo "record=$(node scripts/grafana-versions.mjs --record)" >> "$GITHUB_OUTPUT"
+
+  e2e:
+    needs: versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        grafana: ${{ fromJSON(needs.versions.outputs.matrix) }}
+    name: Grafana ${{ matrix.grafana }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7, detects SHA-256 repos
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            app/package-lock.json
+            scripts/loadgen/package-lock.json
+      - run: npm ci
+        working-directory: app
+
+      - name: Stack, traffic and loader tour against Grafana ${{ matrix.grafana }}
+        env:
+          GRAFANA_VERSION: ${{ matrix.grafana }}
+        run: node scripts/record-local.mjs --keep
+
+      - name: Replay check of the recorded responses
+        run: node scripts/check-fixtures.mjs
+
+      - name: Push recorded fixtures to the recorded-fixtures branch
+        if: matrix.grafana == needs.versions.outputs.record && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B recorded-fixtures
+          git add -f app/demo/fixtures
+          git commit -m "test: fixtures recorded from Grafana ${{ matrix.grafana }} by e2e run ${{ github.run_id }}" || echo "No changes"
+          git push -f origin recorded-fixtures
+
+      - if: failure()
+        env:
+          GRAFANA_VERSION: ${{ matrix.grafana }}
+        run: |
+          export OTEL_LGTM_VERSION=$(node -p "require('./deploy/grafana-versions.json').otelLgtm")
+          docker compose -f deploy/e2e/compose.yaml logs --tail 300

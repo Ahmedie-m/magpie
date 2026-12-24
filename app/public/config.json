@@ -1,0 +1,6 @@
+{
+  "backendMode": "GRAFANA",
+  "grafanaBaseUrl": "",
+  "environment": "production",
+  "dataSources": { "metrics": "prometheus", "logs": "loki", "traces": "tempo", "profiles": "pyroscope" }
+}

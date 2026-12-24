@@ -1,0 +1,27 @@
+# Stack for end-to-end tests and fixture recording. The data backends (Tempo, Loki, Prometheus,
+# Pyroscope) come from one pinned grafana/otel-lgtm image; Grafana itself is a separate grafana/grafana container,
+# so the matrix can test each supported Grafana minor against the same backends. Versions come from
+# deploy/grafana-versions.json through scripts/record-local.mjs or the e2e workflow (OTEL_LGTM_VERSION,
+# GRAFANA_VERSION). Traffic comes from scripts/loadgen.
+services:
+  lgtm:
+    image: grafana/otel-lgtm:${OTEL_LGTM_VERSION:?set from deploy/grafana-versions.json}
+    ports:
+      - '4317:4317'
+      - '4318:4318'
+    healthcheck:
+      test: ['CMD-SHELL', 'curl -sf http://localhost:3200/ready && curl -sf http://localhost:3100/ready || exit 1']
+      interval: 5s
+      retries: 60
+
+  grafana:
+    image: grafana/grafana:${GRAFANA_VERSION:?set from deploy/grafana-versions.json}
+    ports:
+      - '3000:3000'
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: admin
+    volumes:
+      - ./grafana-datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml:ro
+    depends_on:
+      lgtm:
+        condition: service_healthy
