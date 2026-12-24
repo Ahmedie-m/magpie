@@ -8,6 +8,8 @@ A service-first observability interface for the open-source Grafana LGTM stack (
 Mimir, Pyroscope). It works on the stack you already run:
 a service catalog, one page per service, and a trace view you open by pasting a trace ID.
 
+[![The service catalog: health, team, traffic, error rate and latency of six services](docs/images/catalog.png)](https://ahmedie-m.github.io/magpie/)
+
 > Status: early development. Not ready for production.
 
 ## How it works
@@ -27,18 +29,21 @@ browser ──> reverse proxy ──> /u/*      Magpie (static files)
 needs a Grafana: the real Grafana client answers from responses recorded from Grafana, for made-up services.
 It defaults to the dark theme (Ctrl+Alt+D cycles dark, light and system).
 
+![A trace as a flame graph, with the selected span's details beside it](docs/images/trace.png)
+
 ## Quick start (development)
 
 ```sh
 cd app
 npm ci
-npm run dev        # synthetic data, no Grafana needed
+npm run dev        # the demo, no Grafana needed
 npm test
 ```
 
-Against a local LGTM stack:
+Against a local LGTM stack, from the repository root:
 
 ```sh
+(cd app && npm ci && npm run build)
 docker compose -f deploy/compose.yaml up
 # open http://localhost:8080/u/
 ```

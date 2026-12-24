@@ -12,4 +12,4 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning: [S
 - Detection of span metric names from Tempo or the OpenTelemetry Collector, and notices when something is missing.
 - Six supported Grafana minor versions, with an end-to-end run for each.
 - Command palette (Ctrl/Cmd+K), dark, light and system themes, phone layout, reduced motion.
-- A demo that replays responses recorded from Grafana.
+- A demo that replays responses recorded from Grafana, live at https://ahmedie-m.github.io/magpie/.
